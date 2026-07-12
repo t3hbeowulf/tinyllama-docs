@@ -1,6 +1,6 @@
 # ITX-Llama - Vortex86EX BIOS
 
-The ITX Llama uses an open-source BIOS from the coreboot/seabios project. The release builds listed below are tested and intended for use on the ITX Llama Rev E and Rev F. 
+The ITX Llama uses an open-source BIOS from the coreboot/seabios project. The release builds listed below are tested and intended for use on the ITX Llama Rev E and Rev F.
 
 ## Flashing a new BIOS image
 
@@ -12,6 +12,21 @@ The ITX Llama uses an open-source BIOS from the coreboot/seabios project. The re
     ```batch
     anybios.exe w itxbios.rom
     ```
+
+## 2025-11-22 - Major Improvements!
+
+### Image
+
+* [itx-llama-v1-rev-F-20251122-014530.rom][20251122]
+
+#### BIOS Changes
+
+* Add Support for nVidia AGP cards. (huge thank you @sdz!)
+* Fix SATA and USB CD-ROM Boot support. (huge thank you @sdz!)
+
+#### VFD Changes
+
+* Replace MiNiDOS VFD with a fresh FreeDOS v1.4 image
 
 ## 2025-06-20 - Quality of Life Improvements
 
@@ -82,3 +97,4 @@ The ITX Llama uses an open-source BIOS from the coreboot/seabios project. The re
 [20241014]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-E-20241014-091252.rom
 [20250302]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20250302-063713.rom
 [20250620]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20250620-194738.rom
+[20251122]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20251122-014530.rom
