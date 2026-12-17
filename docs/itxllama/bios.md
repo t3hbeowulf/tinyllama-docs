@@ -13,6 +13,51 @@ The ITX Llama uses an open-source BIOS from the coreboot/seabios project. The re
     anybios.exe w itxbios.rom
     ```
 
+## 2026-11-27 - New Features, Bug fixes, QoL changes - BETA!
+
+### Image
+
+* BETA! - [itx-llama-v1-rev-F-20261127-054934.rom][20261127]
+
+#### BIOS Changes
+
+* Feature: Users can now set a memory cap in BIOS of 8MB, 16MB, 32MB, 64MB or uncapped
+* Feature: Fan control has been overhauled.
+    * Fans now support 'kick' settings to prevent not spinning up.
+    * Fan speed input now auto-clears when typed, settings take effect immediately
+    * Messaging around fans is improved, only 4-pin fans support speed control
+* QoL: New Audio Settings flags
+    * 'Enable joystick compatibility' now disables SPDIF output and allows functional 2-axis, 2-button joysticks to work
+    * 'Disable SPDIF' works properly and should persist into Windows
+    * 'Disable SRS' setting exposed and set to 'disabled' by default
+* QoL: Improve IDE Timeout handling for ATAPI devices
+* QoL: Pressing ESC or F10 to exit BIOS with no changes, now continues instead of rebooting.
+* BugFix: Enchance ATAPI Boot fix, remove spurrious IDE Resets
+* Bugfix: Enhance External-FM module detection
+* BugFix: Enhance memory management around UMBs when DMA transfers are enabled
+* Bugfix: Don't allow External FM Synth to overlap with COM1, offer 0x390h instead
+* Bugfix: Ensure External FM synth has volume registers initialized on boot
+* Bugfix: Internal FM / Line-In mute wasn't set correctly causing inaccurate volume output for the Crystal Synth
+* Bugfix: Drop 'VARLOW' for EnergyStar / Setup custom font glyphs, free up 5KB of DOS conventrional memory
+* Bugfix: Save whole settings block in one chunk to avoid soft-bricking on partial save
+* Bugfix: Ensure L2 cache is flushed when marking as 'disabled' in BIOS
+* Bugfix: Better Serial Mouse support on COM1, fix default speed setting to 8N1
+* Docs: Fix ROM size and recovery instruction drift
+
+## 2026-08-02 - EMS / UMBs - Significant DOS stability fixes
+
+### Image
+
+* [itx-llama-v1-rev-F-20260802-033326.rom][20260802]
+
+#### BIOS Changes
+
+* Users can now set and use upper memory blocks while booting from SD / SATA without crashing
+* Users can now enable EMS with upper memory blocks while booting from SD / SATA without crashing
+* Users can keep IDE DMA enabled, BIOS now automatically falls back to PIO if EMS is enabled in the DMA address range and DMA writes are attempted
+* Minor: Fix support for larger BIOS images (up to 8MB)
+
+
 ## 2025-11-22 - Major Improvements!
 
 ### Image
@@ -98,3 +143,5 @@ The ITX Llama uses an open-source BIOS from the coreboot/seabios project. The re
 [20250302]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20250302-063713.rom
 [20250620]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20250620-194738.rom
 [20251122]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20251122-014530.rom
+[20260802]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20260802-014530.rom
+[20261127]: https://docs.retrodreams.ca/itxllama/binaries/bios/itx-llama-v1-rev-F-20261127-054934.rom
